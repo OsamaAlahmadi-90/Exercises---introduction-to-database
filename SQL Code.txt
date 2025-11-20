@@ -1,0 +1,110 @@
+SQL Code
+
+create database store;
+
+create table countries(
+    code int primary key,
+    name varchar(20) unique not null,
+    continent_name varchar(20) not null
+);
+
+create table users(
+    id int primary key,
+    full_name varchar(20) not null ,
+    email varchar(20) unique not null ,
+    gender CHAR(1) check(gender='m' or gender='f'),
+    date_of_birth date not null,
+    created_at datetime default current_timestamp,
+    country_code int not null,
+    foreign key (country_code) references countries(code)
+);
+
+create table orders(
+    id int primary key,
+    status varchar(6) check(status='start' or status='finish'),
+    created_at datetime default current_timestamp,
+    user_id int,
+    foreign key (user_id) references users(id)
+);
+
+create table products(
+    id int primary key,
+    name varchar(10) not null,
+    price int default 0,
+    status varchar(10) check(status='valid' or status='expired'),
+    created_at datetime default current_timestamp
+);
+
+
+create table order_products(
+    quantity int default 0,
+    order_id int,
+    product_id int,
+    foreign key (order_id) references orders(id),
+    foreign key (product_id) references products(id)
+);
+
+insert into countries values (1,'KSA','asia');
+insert into countries values (2,'UAE','asia');
+insert into countries values (3,'Kuwait','asia');
+insert into countries values (4,'Italy','Europe');
+insert into countries values (5,'USA','North America');
+
+insert into users (id, full_name, email, gender, date_of_birth, country_code)
+values (1,'osama alahmadi','osama1@gmail.com','m','2000-10-10',1);
+insert into users (id, full_name, email, gender, date_of_birth, country_code)
+values (2,'Majd Alzahrani','majd123@gmail.com','f','1990-01-01',2);
+insert into users (id, full_name, email, gender, date_of_birth, country_code)
+values (3,'Ahmed Alghamdi','ahmed211@gmail.com','m','2002-09-11',3);
+insert into users (id, full_name, email, gender, date_of_birth, country_code)
+values (4,'Saud Alharbi','Saud1@hotmail.com','m','1920-10-01',4);
+insert into users (id, full_name, email, gender, date_of_birth, country_code)
+values (5,'Sara Mohammed','Sara012@gmail.com','f','2000-11-07',5);
+select * from orders;
+
+insert into orders(id, status, user_id)
+values (1,'start',1);
+insert into orders(id, status, user_id)
+values (2,'start',2);
+insert into orders(id, status, user_id)
+values (3,'finish',2);
+insert into orders(id, status, user_id)
+values (4,'start',4);
+insert into orders(id, status, user_id)
+values (5,'finish',5);
+
+insert into products (id, name, status ,price)
+values (1,'Iphone','valid',1000);
+insert into products (id, name, status ,price)
+values (2,'shoes','valid',2000);
+insert into products (id, name, status ,price)
+values (3,'laptop','valid',3100);
+insert into products (id, name, status ,price)
+values (4,'lamp','valid',100);
+insert into products (id, name, status ,price)
+values (5,'black tea','expired',65);
+
+
+insert into order_products values (20,1,1);
+insert into order_products values (15,2,2);
+insert into order_products values (30,3,3);
+insert into order_products values (50,4,4);
+insert into order_products values (120,5,5);
+
+update countries set name='Saudi Arabia' where name ='ksa';
+update users set full_name='Osama m.alahmadi' where id=1;
+update orders set status='finish' where status='start';
+update order_products set quantity=30 where quantity<=20;
+update products set price=price*(1-0.20) where price>=1000;
+
+delete from order_products where quantity = 120;
+delete from products where name='black tea';
+delete from orders where id=5;
+delete from users where id =5;
+delete from countries where code=5;
+
+select * from countries;
+select * from users;
+select * from orders;
+select * from order_products;
+select * from products;
